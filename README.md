@@ -73,3 +73,7 @@ Like what you see? I build online stores and custom web applications with Larave
 ## Run it locally
 
 Clone it, install with Composer and npm, then migrate and seed. The [setup guide](docs/setup.md) has every step and the demo logins. There are also guides to [payments in sandbox mode](docs/payments-sandbox.md) and the [admin panel](docs/admin-panel.md). Product photos are credited in [photo credits](docs/photo-credits.md).
+
+## Support
+
+If this project helped you or taught you something, you can [buy me a coffee on Ko-fi](https://ko-fi.com/amrashraf92) ☕
