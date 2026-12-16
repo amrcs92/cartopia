@@ -21,6 +21,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -47,9 +48,10 @@ class PaymentResource extends Resource
     }
 
     // PaymentPolicy is the storefront's "your own payments" rule; every admin may read any payment here.
-    public static function canView(Model $record): bool
+    // Filament lets a policy denial win over canView(), so the exception has to be made here.
+    public static function getViewAuthorizationResponse(Model $record): Response
     {
-        return true;
+        return Response::allow();
     }
 
     public static function canEdit(Model $record): bool
