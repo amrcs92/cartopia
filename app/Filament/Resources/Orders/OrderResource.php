@@ -25,6 +25,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -48,9 +49,10 @@ class OrderResource extends Resource
     }
 
     // OrderPolicy is the storefront's "your own placed orders" rule; every admin may read any order here.
-    public static function canView(Model $record): bool
+    // Filament lets a policy denial win over canView(), so the exception has to be made here.
+    public static function getViewAuthorizationResponse(Model $record): Response
     {
-        return true;
+        return Response::allow();
     }
 
     public static function canEdit(Model $record): bool
