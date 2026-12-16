@@ -64,3 +64,7 @@ jobs:
 
       - name: Pest
         run: vendor/bin/pest
+
+      # Last, so a newly published advisory can't hide the test results.
+      - name: Composer audit
+        run: composer audit --locked --abandoned=report
